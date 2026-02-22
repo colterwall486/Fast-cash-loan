@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+
+<title>Fast Cash Loan Lending Company</title>
+
+<style>
+
+/* ========= NEW THEME ========= */
+:root{
+ --bg:#070b1a;
+ --card:#111827;
+ --primary:#4f46e5;
+ --accent:#06b6d4;
+ --success:#10b981;
+ --text:#e5e7eb;
+}
+
+*{
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+ margin:0;
+ height:100%;
+ font-family:Segoe UI, Arial, sans-serif;
+ background:linear-gradient(180deg,#070b1a,#020617);
+ color:var(--text);
+ overflow-x:hidden;
+}
+
+/* APP */
+.app{
+ max-width:420px;
+ margin:auto;
+ min-height:100dvh;
+ padding-bottom:90px;
+}
+
+/* ===== NEW LOGO ===== */
+.logo{
+ text-align:center;
+ margin-bottom:35px;
+}
+
+.brandBox{
+ display:inline-block;
+ padding:14px 22px;
+ border-radius:14px;
+ background:linear-gradient(135deg,var(--primary),var(--accent));
+ font-weight:bold;
+ font-size:20px;
+ letter-spacing:.5px;
+ box-shadow:0 0 25px rgba(79,70,229,.4);
+}
+
+.brandBox span{
+ opacity:.85;
+ font-weight:400;
+}
+
+/* LOGIN */
+.login{
+ padding:40px 25px;
+}
+
+input,select{
+ width:100%;
+ padding:16px;
+ margin-top:15px;
+ border:none;
+ border-radius:12px;
+ background:#020617;
+ color:white;
+ font-size:16px;
+ border:1px solid #1f2937;
+}
+
+/* BUTTON */
+button{
+ width:100%;
+ padding:16px;
+ margin-top:15px;
+ border:none;
+ border-radius:12px;
+ background:linear-gradient(135deg,var(--primary),var(--accent));
+ color:white;
+ font-weight:bold;
+ font-size:16px;
+ cursor:pointer;
+ transition:.2s;
+}
+
+button:active{
+ transform:scale(.95);
+}
+
+/* HEADER */
+.header{
+ padding:20px;
+ font-size:22px;
+ font-weight:600;
+}
+
+/* CARD */
+.card{
+ background:var(--card);
+ margin:15px;
+ padding:22px;
+ border-radius:16px;
+ box-shadow:0 10px 25px rgba(0,0,0,.5);
+ border:1px solid #1f2937;
+}
+
+.balance{
+ font-size:38px;
+ text-align:center;
+ color:var(--success);
+ font-weight:bold;
+}
+
+/* NAV */
+.nav{
+ position:fixed;
+ bottom:0;
+ left:50%;
+ transform:translateX(-50%);
+ width:100%;
+ max-width:420px;
+ display:flex;
+ background:#020617;
+ border-top:1px solid #1f2937;
+}
+
+.nav button{
+ flex:1;
+ background:none;
+ color:#9ca3af;
+ font-size:14px;
+}
+
+.nav button.active{
+ color:var(--accent);
+ border-top:3px solid var(--accent);
+}
+
+/* PAGE */
+.page{
+ display:none;
+ opacity:0;
+ transform:translateX(40px);
+ transition:.3s;
+}
+
+.page.active{
+ display:block;
+ opacity:1;
+ transform:translateX(0);
+}
+
+/* HISTORY */
+.history{
+ max-height:220px;
+ overflow:auto;
+ font-size:14px;
+}
+
+/* POPUPS */
+.overlay{
+ display:none;
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ height:100dvh;
+ background:rgba(0,0,0,.85);
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+
+.overlay.show{display:flex;}
+
+.popupBox{
+ background:#020617;
+ padding:25px;
+ border-radius:14px;
+ width:100%;
+ max-width:300px;
+ text-align:center;
+ border:1px solid #1f2937;
+}
+
+/* SPINNER */
+.spinner{
+ border:5px solid #1f2937;
+ border-top:5px solid var(--accent);
+ border-radius:50%;
+ width:55px;
+ height:55px;
+ animation:spin 1s linear infinite;
+ margin:auto;
+}
+
+@keyframes spin{
+ 100%{transform:rotate(360deg);}
+}
+
+.receipt{
+ text-align:left;
+ font-size:14px;
+ line-height:1.6;
+}
+
+body{ touch-action:manipulation; }
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- LOGIN -->
+<div id="loginPage" class="login">
+
+<div class="logo">
+<div class="brandBox">
+  <span>Fast Cash Loan Lending Company</span>
+</div>
+</div>
+
+<input id="email" placeholder="Email Address">
+<button onclick="sendOTP()">Send Login Code</button>
+
+</div>
+
+<!-- OTP -->
+<div id="otpPage" class="login" style="display:none;">
+<div class="logo">
+<div class="brandBox">Secure Login</div>
+</div>
+
+<input id="otpInput" placeholder="6-digit code">
+<button onclick="verifyOTP()">Login</button>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page">
+<div class="header">Dashboard</div>
+
+<div class="card">
+<div class="balance">AED <span id="bal">155000</span></div>
+</div>
+
+<div class="card">
+<button onclick="deposit()">Deposit +AED 1000</button>
+<button onclick="openWithdraw()">Transfer</button>
+<button onclick="applyLoan()">Apply Loan</button>
+</div>
+</div>
+
+<!-- TRANSFER -->
+<div id="withdrawPage" class="page">
+<div class="header">Transfer Funds</div>
+
+<div class="card">
+<select id="bank">
+<option>Select Bank</option>
+<option>ADCB Bank</option>
+<option>DIB (Dubai Islamic Bank)</option>
+<option>Botim</option>
+<option>HSBC Bank</option>
+<option>Mashreq Bank</option>
+<option>Payby Bank</option>
+<option>Gcash</option>
+</select>
+
+<input id="account" placeholder="Account Number">
+<input id="amount" placeholder="Amount">
+
+<button onclick="processWithdraw()">Send Transfer</button>
+</div>
+</div>
+
+<!-- HISTORY -->
+<div id="historyPage" class="page">
+<div class="header">Transactions</div>
+<div class="card">
+<div id="history" class="history"></div>
+</div>
+</div>
+
+</div>
+
+<!-- NAV -->
+<div class="nav" id="navBar" style="display:none;">
+<button onclick="nav('home',this)">Home</button>
+<button onclick="nav('historyPage',this)">History</button>
+</div>
+
+<!-- PROCESSING -->
+<div id="processing" class="overlay">
+<div class="popupBox">
+<div class="spinner"></div>
+<p id="processText">Processing...</p>
+</div>
+</div>
+
+<!-- RECEIPT -->
+<div id="receiptPopup" class="overlay">
+<div class="popupBox receipt">
+<p style="color:#f87171;font-weight:bold;">
+Transfer Pending 🔃 — fees required before receiver gets funds
+</p>
+<div id="receiptContent"></div>
+<button onclick="closeReceipt()">Done</button>
+</div>
+</div>
+
+<script>
+
+/* ===== SAME FUNCTIONALITY (UNCHANGED) ===== */
+
+let balance = Number(localStorage.getItem("balance")) || 5000;
+let historyData = JSON.parse(localStorage.getItem("history")) || [];
+
+const bal=document.getElementById("bal");
+const historyBox=document.getElementById("history");
+
+function money(v){
+ return Number(v).toLocaleString(undefined,{minimumFractionDigits:2});
+}
+
+bal.innerText=money(balance);
+renderHistory();
+
+let otp;
+
+function sendOTP(){
+ otp=Math.floor(100000+Math.random()*900000);
+ alert("Email OTP: "+otp);
+ loginPage.style.display="none";
+ otpPage.style.display="block";
+}
+
+function verifyOTP(){
+ if(otpInput.value==otp){
+  otpPage.style.display="none";
+  navBar.style.display="flex";
+  nav('home',navBar.children[0]);
+ }else alert("Invalid Code");
+}
+
+function nav(id,btn){
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+  p.style.display="none";
+ });
+
+ let page=document.getElementById(id);
+ page.style.display="block";
+ setTimeout(()=>page.classList.add("active"),20);
+
+ document.querySelectorAll(".nav button")
+ .forEach(b=>b.classList.remove("active"));
+
+ if(btn) btn.classList.add("active");
+}
+
+function openWithdraw(){ nav('withdrawPage'); }
+
+function renderHistory(){
+ historyBox.innerHTML=historyData.join("<br>");
+}
+
+function addHistory(text){
+ historyData.unshift(new Date().toLocaleString()+" — "+text);
+ localStorage.setItem("history",JSON.stringify(historyData));
+ renderHistory();
+}
+
+function showProcessing(t){
+ processText.innerText=t;
+ processing.classList.add("show");
+}
+function hideProcessing(){
+ processing.classList.remove("show");
+}
+
+function showReceipt(bank,acc,amt,fee,total){
+ const ref="UCL"+Math.floor(Math.random()*999999999);
+
+ receiptContent.innerHTML=`
+ <p><b>Reference:</b> ${ref}</p>
+ <p><b>Bank:</b> ${bank}</p>
+ <p><b>Account:</b> ${acc}</p>
+ <p>Amount: AED ${money(amt)}</p>
+ <p>Fee: AED ${money(fee)}</p>
+ <p><b>Total Debited:</b> AED ${money(total)}</p>
+ <p>Date: ${new Date().toLocaleString()}</p>
+ <p style="color:#10b981"><b>Status:</b> Pending</p>
+ `;
+ receiptPopup.classList.add("show");
+}
+
+function closeReceipt(){
+ receiptPopup.classList.remove("show");
+}
+
+function deposit(){
+ showProcessing("Processing Deposit...");
+ setTimeout(()=>{
+  balance+=1000;
+  localStorage.setItem("balance",balance);
+  bal.innerText=money(balance);
+  addHistory("Deposit +AED 1000 ✅");
+  hideProcessing();
+ },2000);
+}
+
+function processWithdraw(){
+
+ const bankValue=bank.value;
+ const accountValue=account.value;
+ const amountValue=Number(amount.value);
+
+ if(bankValue==="Select Bank"||!accountValue||!amountValue){
+  alert("Fill all details");
+  return;
+ }
+
+ const fee=amountValue*0.01;
+ const total=amountValue+fee;
+
+ if(total>balance){
+  alert("Insufficient Balance");
+  return;
+ }
+
+ showProcessing("Sending Transfer...");
+
+ setTimeout(()=>{
+  balance-=total;
+  localStorage.setItem("balance",balance);
+  bal.innerText=money(balance);
+
+  addHistory(`Transfer AED ${money(amountValue)} → ${bankValue} ✅`);
+
+  hideProcessing();
+  showReceipt(bankValue,accountValue,amountValue,fee,total);
+
+ },2500);
+}
+
+function applyLoan(){
+ showProcessing("Checking Eligibility...");
+ setTimeout(()=>{
+  balance+=3000;
+  localStorage.setItem("balance",balance);
+  bal.innerText=money(balance);
+  addHistory("Loan Approved +AED 3000 🎉");
+  hideProcessing();
+ },3000);
+}
+
+document.addEventListener("click",e=>{
+ if(e.target.tagName==="BUTTON" && navigator.vibrate){
+  navigator.vibrate(20);
+ }
+});
+
+</script>
+
+</body>
+</html>
